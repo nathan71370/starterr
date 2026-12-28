@@ -1,0 +1,35 @@
+# Starterr behind Traefik: one container, web app + API. Every value comes from the environment of the stack;
+# nothing here belongs to one installation.
+# Sign-in is OpenID Connect: register at the provider the redirect URI https://<host>/auth/callback and the
+# post-logout URI https://<host>/.
+services:
+  starterr:
+    container_name: starterr
+    build: .
+    image: starterr:latest
+    restart: unless-stopped
+    environment:
+      APP_URL: "https://${STARTERR_HOST:?set STARTERR_HOST}"
+      AUTH_MODE: oidc
+      OIDC_ISSUER: "${OIDC_ISSUER:?set OIDC_ISSUER}"
+      OIDC_CLIENT_ID: "${OIDC_CLIENT_ID:-starterr}"
+      OIDC_CLIENT_SECRET: "${OIDC_CLIENT_SECRET:?set OIDC_CLIENT_SECRET}"
+      OIDC_SCOPES: "${OIDC_SCOPES:-openid profile email}"
+    volumes:
+      - starterr-data:/data
+    networks:
+      - traefik
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=traefik"
+      - "traefik.http.routers.starterr.rule=Host(`${STARTERR_HOST}`)"
+      - "traefik.http.routers.starterr.entrypoints=websecure"
+      - "traefik.http.routers.starterr.tls=true"
+      - "traefik.http.services.starterr.loadbalancer.server.port=3000"
+
+volumes:
+  starterr-data:
+
+networks:
+  traefik:
+    external: true

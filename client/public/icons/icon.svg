@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#000"/>
+  <!-- A sprout: a stem and two leaves coming out of the ground. -->
+  <g>
+    <rect x="244" y="236" width="24" height="150" rx="12" fill="#fff"/>
+    <path d="M256 262c0-62-42-102-110-102 0 62 42 102 110 102z" fill="#fff"/>
+    <path d="M256 222c0-54 38-90 100-90 0 54-38 90-100 90z" fill="#fff"/>
+    <rect x="150" y="372" width="212" height="28" rx="14" fill="#fff"/>
+  </g>
+  <rect x="352" y="300" width="84" height="84" rx="21" fill="#f5b921" transform="rotate(8 394 342)"/>
+</svg>
