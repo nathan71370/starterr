@@ -3,14 +3,19 @@
 # grouped, and only for versions that have been out for a few days (cooldown).
 version: 2
 updates:
+  # The workspaces share one lockfile: a single entry covers them all.
   - package-ecosystem: npm
-    directories: [/, /client, /server]
+    directory: /
     schedule:
       interval: weekly
       day: monday
     cooldown:
       default-days: 5
     open-pull-requests-limit: 5
+    ignore:
+      # Follows the Node major, which is bumped by hand at each new LTS.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
     groups:
       minor-and-patch:
         update-types: [minor, patch]
@@ -21,6 +26,10 @@ updates:
       day: monday
     cooldown:
       default-days: 5
+    ignore:
+      # The Node major is bumped by hand at each new LTS (even majors only).
+      - dependency-name: node
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
