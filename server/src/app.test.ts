@@ -50,6 +50,12 @@ test('the viewer comes from the provider, with the account link', async () => {
   assert.deepEqual(s.me, { sub: 'u1', name: 'Ada', signedIn: true, accountHref: '/auth/account' });
   assert.deepEqual(s.people, [{ sub: 'u1', name: 'Ada' }]);
   assert.deepEqual(s.items, []);
+  assert.equal(s.homeHref, undefined);
+});
+
+test('the home address set for the instance reaches the client', async () => {
+  const app = createApp({ db: openDb(':memory:'), auth: viewerGuard({ sub: 'u1', name: 'Ada', signedIn: true }), homeHref: 'https://start.example.com', now: () => NOW });
+  assert.equal((await (await app.request('/api/state')).json()).homeHref, 'https://start.example.com');
 });
 
 test('writes from another site are refused', async () => {

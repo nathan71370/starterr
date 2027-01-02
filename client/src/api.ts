@@ -36,6 +36,8 @@ export interface Person { sub: string; name: string }
 export interface Item { id: number; title: string; note: string | null; due: string | null; doneAt: number | null; createdBy: string }
 export interface State {
   me: { sub: string; name: string; signedIn: boolean; accountHref?: string };
+  /** Where the home button leads (the page the apps are reached from); no button without it. */
+  homeHref?: string;
   people: Person[];
   /** The latest first. */
   items: Item[];

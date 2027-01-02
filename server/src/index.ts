@@ -25,11 +25,15 @@ if (authMode === 'none' && process.env.NODE_ENV === 'production' && env('ALLOW_N
 // Throws, naming what is missing, when AUTH_MODE=oidc is half configured.
 const oidc = authMode === 'oidc' ? createOidcAuth({ config: readConfig(), appName: 'Starterr' }) : null;
 
+// The home button of the header leaves for this address (a start page listing the apps); none without it.
+const homeHref = env('HOME_URL');
+if (homeHref && !/^https?:\/\//.test(homeHref)) stop(`HOME_URL=${homeHref} is not an http(s) address.`);
+
 const db = openDb(join(dataDir, 'starterr.db'));
 // Sample people and items, to look at the app without anyone: only without sign-in, on an empty database.
 if (authMode === 'none' && env('SEED_DEMO') === '1') seedDemo(db);
 
-const app = createApp({ db, auth: oidc ? oidcGuard(oidc) : openGuard, staticDir });
+const app = createApp({ db, auth: oidc ? oidcGuard(oidc) : openGuard, staticDir, homeHref });
 
 serve({ fetch: app.fetch, port, hostname: '0.0.0.0' }, (info) => {
   console.log(`[starterr] listening on http://0.0.0.0:${info.port} (sign-in: ${authMode})`);

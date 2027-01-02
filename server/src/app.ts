@@ -9,6 +9,8 @@ export interface AppOptions {
   db: DatabaseSync;
   auth: Guard;
   staticDir?: string;
+  /** Where the home button of the header leads; no button without it. */
+  homeHref?: string;
   now?: () => number;
 }
 
@@ -39,7 +41,7 @@ function readItem(body: Record<string, unknown>): ItemFields | null {
   return { title: title.replace(/\s+/g, ' '), note, due };
 }
 
-export function createApp({ db, auth, staticDir, now = Date.now }: AppOptions): Hono {
+export function createApp({ db, auth, staticDir, homeHref, now = Date.now }: AppOptions): Hono {
   const app = new Hono();
   const fail = (c: Context, status: 400 | 401 | 403 | 404 | 409, error: string) => c.json({ error }, status);
   const readBody = async (c: Context): Promise<Record<string, unknown> | null> => {
@@ -98,6 +100,7 @@ export function createApp({ db, auth, staticDir, now = Date.now }: AppOptions): 
     const items = db.prepare('SELECT * FROM items ORDER BY created_at DESC, id DESC').all() as Row[];
     return {
       me: viewerOf(c),
+      homeHref,
       people: people.map((p) => ({ sub: p.sub as string, name: p.name as string })),
       items: items.map((i) => ({
         id: i.id as number,

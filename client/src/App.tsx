@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { createTheme } from '@azrodorza/inkrr';
-import { LangToggle, ThemeToggle } from '@azrodorza/inkrr/react';
+import { HomeLink, LangToggle, ThemeToggle } from '@azrodorza/inkrr/react';
 import { api, type ItemFields, type State } from './api.ts';
 import { lang, msgs, tr, useLang } from './i18n.ts';
 import { ItemSheet } from './ItemSheet.tsx';
@@ -135,6 +135,7 @@ export default function App() {
                 <Icon d={PATHS.add} size={18} /><span className="wide">{t.add}</span><span className="narrow">{t.addShort}</span>
               </button>
             )}
+            {state?.homeHref && <HomeLink href={state.homeHref} lang={lang.get()} />}
             <LangToggle lang={lang} /><ThemeToggle theme={theme} lang={lang.get()} />
           </div>
         </header>

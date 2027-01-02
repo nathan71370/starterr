@@ -15,6 +15,7 @@ services:
       OIDC_CLIENT_ID: "${OIDC_CLIENT_ID:-starterr}"
       OIDC_CLIENT_SECRET: "${OIDC_CLIENT_SECRET:?set OIDC_CLIENT_SECRET}"
       OIDC_SCOPES: "${OIDC_SCOPES:-openid profile email}"
+      HOME_URL: "${HOME_URL:-}"
     volumes:
       - starterr-data:/data
     networks:

@@ -10,7 +10,7 @@
     "typecheck": "tsc -b --noEmit"
   },
   "dependencies": {
-    "@azrodorza/inkrr": "^0.6.1",
+    "@azrodorza/inkrr": "^0.7.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

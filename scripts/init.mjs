@@ -112,6 +112,7 @@ Everything is set with environment variables.
 | --- | --- | --- |
 | \`AUTH_MODE\` | \`oidc\` if \`OIDC_ISSUER\` is set, else \`none\` | \`oidc\` or \`none\`. In production, \`none\` also needs \`ALLOW_NO_AUTH=1\`. |
 | \`OIDC_ISSUER\`, \`OIDC_CLIENT_ID\`, \`OIDC_CLIENT_SECRET\`, \`APP_URL\` | | Sign-in with any OpenID Connect provider (code + PKCE). Redirect URI \`<APP_URL>/auth/callback\`, post-logout URI \`<APP_URL>/\`. |
+| \`HOME_URL\` | | Address of a start page listing your apps: a home button in the header leads there. No button without it. |
 | \`SEED_DEMO\` | | \`1\` with \`AUTH_MODE=none\`: sample data on an empty database. |
 | \`DATA_DIR\` | \`/data\` in the image | The database (\`${name}.db\`). |
 | \`PORT\` | \`3000\` | |
